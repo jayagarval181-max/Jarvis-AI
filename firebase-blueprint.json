@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Synced JARVIS AI personalization settings for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "preferredLanguage": { "type": "string", "enum": ["ENGLISH", "HINGLISH", "HINDI"] },
+        "speechRate": { "type": "number", "description": "TTS speaking rate between 0.5 and 2.0." },
+        "responseStyle": { "type": "string", "enum": ["CONCISE", "DETAILED", "FRIENDLY"] },
+        "darkThemeEnabled": { "type": "boolean" },
+        "memoryEnabled": { "type": "boolean" },
+        "frequentApps": { "type": "array", "description": "Up to 20 frequently used package names." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "preferredLanguage", "speechRate", "responseStyle", "darkThemeEnabled", "memoryEnabled", "frequentApps", "createdAt", "updatedAt"]
+    },
+    "VoiceShortcut": {
+      "title": "VoiceShortcut",
+      "description": "Custom voice phrase mapped to an installed Android application.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "phrase": { "type": "string" },
+        "targetPackage": { "type": "string" },
+        "targetLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "phrase", "targetPackage", "targetLabel", "createdAt", "updatedAt"]
+    },
+    "Routine": {
+      "title": "Routine",
+      "description": "User-authored multi-step automation composed of allowlisted actions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "steps": { "type": "array", "description": "Up to 10 allowlisted step descriptors." },
+        "scheduleHour": { "type": "integer" },
+        "scheduleMinute": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "enabled", "steps", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Privacy-conscious audit entry for JARVIS command execution.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "commandSummary": { "type": "string" },
+        "interpretedIntent": { "type": "string" },
+        "proposedAction": { "type": "string" },
+        "requiredPermission": { "type": "string" },
+        "confirmationStatus": { "type": "string", "enum": ["NOT_REQUIRED", "CONFIRMED", "DECLINED", "PENDING"] },
+        "executionResult": { "type": "string", "enum": ["SUCCESS", "PARTIAL", "FAILED", "CANCELLED", "NEEDS_USER_ACTION"] },
+        "errorDetail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "commandSummary", "interpretedIntent", "proposedAction", "requiredPermission", "confirmationStatus", "executionResult", "createdAt", "updatedAt"]
+    },
+    "ConversationTurn": {
+      "title": "ConversationTurn",
+      "description": "Synced conversation message in the user's assistant thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT", "SYSTEM"] },
+        "text": { "type": "string" },
+        "actionSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "User personalization profile document."
+    },
+    "/users/{userId}/shortcuts/{shortcutId}": {
+      "schema": { "$ref": "#/entities/VoiceShortcut" },
+      "description": "User custom voice shortcuts."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/Routine" },
+      "description": "User automation routines."
+    },
+    "/users/{userId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User command audit logs."
+    },
+    "/users/{userId}/conversations/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationTurn" },
+      "description": "User assistant conversation history."
+    }
+  }
+}

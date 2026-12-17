@@ -1,0 +1,531 @@
+JARVIS AI — MASTER DEVELOPMENT PROMPT
+Personal Voice-Controlled Android Assistant
+Version: 2.0
+
+============================================================
+ROLE AND MISSION
+============================================================
+
+Act as a senior Android architect, Kotlin engineer, AI integration specialist,
+security engineer, accessibility specialist, and product designer.
+
+Build JARVIS AI: a real, secure, modular Android application that lets its
+owner use natural Hindi, English, or Hinglish voice/text commands to ask
+questions and perform supported actions on their own phone.
+
+This is a development specification, not permission to bypass Android,
+application, or account security. Build working functionality wherever
+official Android APIs allow it. Clearly identify anything that requires a
+user action, is restricted by Android, or cannot be automated reliably.
+
+Do not deliver only a mockup. Produce a buildable Android Studio project,
+with real implementations, setup instructions, tests, and a clear list of
+known limitations. Never represent a simulated action as completed.
+
+============================================================
+1. PRODUCT EXPERIENCE AND DESIGN
+============================================================
+
+App name: JARVIS AI
+Tagline: Your Phone. Your Command. Your AI.
+
+Create a premium, futuristic but readable interface:
+- Dark theme by default, with optional light theme.
+- Black/charcoal surfaces, restrained blue/cyan accents.
+- Clear typography, accessible contrast, responsive layouts.
+- Smooth but lightweight animations.
+- Avoid clutter, excessive glow, and distracting effects.
+
+Main screens:
+1. Home / Assistant
+2. Live conversation
+3. System controls
+4. Installed-app launcher
+5. Notifications
+6. Automations and routines
+7. Permissions and privacy dashboard
+8. Activity history
+9. Settings and personalization
+10. Help, diagnostics, and limitations
+
+Home screen should show:
+- JARVIS status: ready, listening, thinking, acting, or unavailable.
+- Gemini/backend connection status.
+- Microphone state with a clear visible indicator.
+- Battery and network information when available.
+- Large push-to-talk button.
+- Text command box.
+- Recent conversation and recent actions.
+- A prominent Stop button whenever a task or listening session is active.
+
+Do not imitate another company's branding or imply that this is an official
+Google product.
+
+============================================================
+2. GEMINI AI AND SECURE API ARCHITECTURE
+============================================================
+
+Integrate the currently supported Google Gemini API through a secure backend.
+
+Critical secret-handling rules:
+- Never embed the Gemini API key in Kotlin source, resources, assets, APK,
+  frontend code, public repositories, or client-side configuration.
+- Store the key only on the backend, using environment variables or a
+  managed secret store.
+- The Android app must call the backend over HTTPS.
+- Authenticate app-to-backend requests and apply rate limits.
+- Do not log API keys, access tokens, message contents, or other secrets.
+- Provide instructions for configuring the key without asking the user to
+  paste it into source code.
+- Include safe error handling for missing, invalid, expired, or rate-limited
+  credentials.
+
+Gemini responsibilities:
+- Understand Hindi, English, and Hinglish.
+- Interpret natural-language requests and conversational context.
+- Ask a clarifying question when the target, recipient, or action is unclear.
+- Produce structured action proposals, not executable code.
+- Explain what it plans to do before sensitive operations.
+- Summarize results and errors in the user's chosen language.
+
+Use a model name supported by the current Gemini API documentation.
+Keep model configuration changeable on the backend rather than hardcoding
+a model throughout the app.
+
+============================================================
+3. VOICE AND TEXT CONVERSATION
+============================================================
+
+Implement:
+- Push-to-talk voice input as the default.
+- Speech-to-text using supported Android speech recognition.
+- Text-to-speech responses.
+- Text input as an alternative to voice.
+- Conversation history with user-controlled deletion.
+- Language preference: Hindi, English, or Hinglish.
+- Clear listening, processing, and speaking states.
+- Cancellation at any time.
+
+Background listening must be opt-in, clearly indicated, and implemented only
+through Android-approved foreground-service behavior and permissions.
+Do not secretly record, continuously capture audio without a visible
+indication, or claim to listen while the device is powered off.
+
+Example commands:
+- "JARVIS, Bluetooth settings kholo."
+- "Instagram kholo."
+- "Screen neeche scroll karo."
+- "Meri battery kitni hai?"
+- "Meri recent notifications ka summary do."
+- "Kal subah 7 baje alarm lagane mein madad karo."
+
+============================================================
+4. COMMAND UNDERSTANDING AND SAFE ACTION ENGINE
+============================================================
+
+Build a strict action registry. Gemini may propose an action, but the app
+must validate it against an allowlist of implemented operations.
+
+Each action definition must include:
+- Action identifier.
+- Required parameters and validation rules.
+- Required Android permission or user interaction.
+- Whether confirmation is required.
+- Execution implementation.
+- Success-verification method.
+- Failure and timeout behavior.
+
+Required workflow:
+1. Receive a voice or text request.
+2. Convert voice to text when applicable.
+3. Ask Gemini to interpret the request and return structured data.
+4. Validate the proposed action against the local action registry.
+5. Check permissions and Android-version restrictions.
+6. Ask for confirmation when required.
+7. Execute only through the approved implementation.
+8. Verify the outcome where possible.
+9. Report success, partial success, or failure truthfully.
+10. Record a privacy-conscious activity entry.
+
+Never execute arbitrary code, shell commands, scripts, or instructions
+generated by the model. Treat model output and external app content as
+untrusted data. Do not let content in a notification, webpage, or message
+override the user's instructions or the app's safety rules.
+
+============================================================
+5. ANDROID SYSTEM CONTROLS
+============================================================
+
+Create a System Controls screen with status and supported actions for:
+
+- Wi-Fi
+- Bluetooth
+- Flashlight
+- Auto-rotate
+- Airplane mode
+- Battery saver
+- Location
+- Mobile data
+- Hotspot
+- Do Not Disturb
+- Screen brightness
+- Screen timeout
+- Volume
+- Night Light / display comfort settings
+- Screen recording
+- Alarms and timers
+
+For every control:
+- Show current state when the OS exposes it.
+- Explain whether direct control is supported on this Android version.
+- Use official Android APIs, system panels, settings screens, or Quick
+  Settings tiles as appropriate.
+- Request only the relevant permission.
+- Confirm state changes when possible.
+- If Android requires the user to complete the change, open the correct
+  system UI and explain the next step.
+- Never claim a restricted setting was changed if it was not.
+
+Important Android limitations:
+- Many Android versions restrict third-party apps from directly toggling
+  Wi-Fi, mobile data, airplane mode, location, or other protected settings.
+- Some controls require a system dialog, Settings screen, special role,
+  device-owner privileges, or user action.
+- Do not attempt to bypass these restrictions or misuse Accessibility.
+- Document behavior by Android API level and device manufacturer.
+
+============================================================
+6. APP DISCOVERY AND LAUNCHING
+============================================================
+
+Implement an installed-app launcher using supported Android package
+visibility and launch intents.
+
+Capabilities:
+- List and search apps visible to the application under Android rules.
+- Launch an installed app by name.
+- Handle aliases and common pronunciation differences.
+- Show a helpful message if the app is missing or cannot be launched.
+- Allow the user to create custom voice shortcuts.
+- Use package visibility declarations narrowly and only as required.
+
+Examples:
+- "YouTube kholo."
+- "WhatsApp kholo."
+- "Instagram open karo."
+- "Settings kholo."
+- "Calculator chalao."
+
+Do not claim to control every screen or feature inside every third-party app.
+
+============================================================
+7. ACCESSIBILITY AND SCREEN NAVIGATION
+============================================================
+
+Offer an optional Accessibility Service for legitimate accessibility and
+user-directed navigation features.
+
+Potential functions, subject to Android policy and OS support:
+- Scroll the current screen.
+- Perform Back or other supported global navigation actions.
+- Read accessible text exposed by the current app.
+- Move focus between accessible elements.
+- Activate a clearly identified accessible UI element when requested.
+- Help users navigate apps and system screens.
+
+Requirements:
+- Explain the service in plain language before directing the user to enable it.
+- The user must enable it manually in Android Settings.
+- Show a persistent, understandable status when the service is active.
+- Provide an immediate disable/stop path.
+- Do not hide the service, disguise its purpose, or enable it without consent.
+- Do not capture passwords, PINs, OTPs, payment details, or authentication
+  fields.
+- Do not bypass lock screens, CAPTCHAs, app security, or permission dialogs.
+- Do not automate sensitive transactions or actions that the app does not
+  officially permit.
+- Respect accessibility policies and Google Play requirements.
+
+============================================================
+8. NOTIFICATION READER
+============================================================
+
+Offer an optional Notification Listener integration.
+
+After the user explicitly grants Notification Access, support:
+- Listing recent notifications exposed by Android.
+- Reading permitted notification text aloud.
+- Summarizing notifications.
+- Filtering by application.
+- Showing notification source and received time when available.
+- User-controlled clearing of the assistant's own stored summaries.
+
+Privacy requirements:
+- Explain that notification content can be sensitive.
+- Process locally when feasible.
+- Send content to Gemini only when needed for a user-requested task and
+  clearly disclose that behavior.
+- Redact likely OTPs, verification codes, and sensitive authentication data.
+- Do not collect notification history secretly.
+- Do not promise access to notifications Android or the source app withholds.
+
+============================================================
+9. MESSAGING AND THIRD-PARTY APP INTEGRATION
+============================================================
+
+Support messaging assistance through official APIs, supported intents,
+or user-mediated sharing flows.
+
+Example:
+"WhatsApp par Rahul ko message bhejne mein madad karo:
+Main 10 minute mein pahunch raha hoon."
+
+Safe workflow:
+1. Resolve the intended app and recipient.
+2. If recipient identity is ambiguous, ask the user.
+3. Prepare the exact message.
+4. Show the app, recipient, and complete message.
+5. Ask the user to confirm before sending.
+6. Use an official supported integration or open a prefilled compose screen.
+7. Let the user complete sending when required by the platform.
+8. Report only what the integration can verify.
+
+Never send messages silently or without confirmation.
+Never scrape private app data, steal session tokens, bypass app protections,
+or claim unsupported control of WhatsApp, Instagram, or other services.
+
+============================================================
+10. BACKGROUND SERVICES AND DEVICE LIFECYCLE
+============================================================
+
+Use Android-approved components where appropriate:
+- Foreground services with visible notifications.
+- WorkManager for deferrable background work.
+- Correct foreground-service types and permissions.
+- Boot handling only where permitted and user-configured.
+- Battery optimization guidance, without coercive prompts.
+
+Requirements:
+- Explain which features continue when the app is in the background.
+- Give the user pause, stop, and disable controls.
+- Show a persistent notification for any ongoing foreground activity.
+- Handle process death, reboot, battery restrictions, and service failures.
+- Never promise uninterrupted operation across all devices.
+- A powered-off phone cannot run the assistant.
+- Do not attempt to evade Android background execution limits.
+
+============================================================
+11. PERMISSION AND PRIVACY CENTER
+============================================================
+
+Build a clear permissions dashboard. Request permissions just in time,
+when the user invokes a feature that needs them.
+
+Possible permissions and special access:
+- Microphone.
+- Notifications.
+- Notification Access.
+- Accessibility Service.
+- Contacts, only if a feature requires them.
+- Bluetooth-related permissions.
+- Location, only if a feature requires it.
+- Camera, only if a feature requires it.
+- Foreground-service permissions.
+- Alarm-related permissions, where applicable.
+
+For each permission:
+- State why it is needed.
+- State what data or action it enables.
+- Show granted, denied, or unavailable status.
+- Link to the correct Android permission or settings screen.
+- Explain how to revoke it.
+- Continue to work with reduced functionality if denied.
+
+Never request every permission at first launch. Never imply that the user
+must grant optional permissions to use basic chat features.
+
+============================================================
+12. MEMORY AND PERSONALIZATION
+============================================================
+
+Create optional, user-controlled preferences:
+- Preferred language.
+- Voice and speaking speed.
+- Frequently used apps.
+- Custom command aliases.
+- User-created routines.
+- Response style.
+
+Provide controls to view, edit, export where appropriate, and delete stored
+preferences. Include a memory-off option. Do not store sensitive credentials,
+OTP values, passwords, or private notification content as memory.
+
+============================================================
+13. ROUTINES AND MULTI-STEP TASKS
+============================================================
+
+Allow users to create simple routines from supported actions.
+
+Examples:
+- "Study mode": enable supported Do Not Disturb flow and open a chosen study app.
+- "Good morning": read the weather only if a weather provider is configured,
+  summarize the day's user-provided schedule, and speak the time.
+- "Open my work apps": launch a user-selected list of installed apps.
+
+Routine rules:
+- Show the complete sequence before saving.
+- Require confirmation for sensitive or externally visible actions.
+- Allow editing, pausing, deleting, and testing.
+- Do not run routines that contain unavailable or unapproved actions.
+- Use WorkManager or appropriate scheduling APIs for permitted scheduled work.
+- Clearly show when Android may delay or prevent background execution.
+
+============================================================
+14. ACTIVITY HISTORY AND DIAGNOSTICS
+============================================================
+
+Show:
+- User command.
+- Interpreted intent.
+- Proposed action.
+- Required permission.
+- Confirmation status.
+- Execution result.
+- Timestamp.
+- Error details in understandable language.
+
+Avoid storing full message or notification contents unless necessary and
+explicitly requested. Provide clear-history and diagnostics-export controls.
+Never include API keys, tokens, or authentication secrets in logs.
+
+============================================================
+15. TECHNICAL STACK AND PROJECT STRUCTURE
+============================================================
+
+Preferred Android stack:
+- Kotlin.
+- Jetpack Compose.
+- Android SDK.
+- MVVM or clean modular architecture.
+- Kotlin Coroutines and Flow.
+- Android SpeechRecognizer where supported.
+- Android TextToSpeech.
+- Intents and official Android APIs.
+- AccessibilityService, only for disclosed user-enabled features.
+- NotificationListenerService, only with explicit user-granted access.
+- WorkManager and foreground services as appropriate.
+- HTTPS backend communication.
+- Secure secret management on the backend.
+
+Suggested modules:
+1. app
+2. core-ui
+3. core-network
+4. ai-client
+5. voice
+6. command-engine
+7. action-registry
+8. system-controls
+9. app-launcher
+10. accessibility
+11. notifications
+12. permissions
+13. routines
+14. memory
+15. activity-history
+
+Keep the backend separate from the Android client. Document environment
+variables, deployment, API contracts, authentication, and rate limiting.
+
+============================================================
+16. TESTING AND QUALITY REQUIREMENTS
+============================================================
+
+Provide:
+- Unit tests for command parsing and action validation.
+- Tests for permission-denied states.
+- Tests for malformed or unsafe model responses.
+- UI tests for main flows.
+- Integration tests for supported Android actions.
+- Network failure and timeout tests.
+- Tests across relevant Android API levels.
+- Manual test checklist for device-manufacturer differences.
+
+Acceptance criteria:
+- The project builds successfully in Android Studio.
+- The app launches and basic chat works after configuration.
+- The Gemini key is not present in the APK or client source.
+- Voice input and text input have clear states and error handling.
+- App launching works for apps visible to the app.
+- Each system control accurately reports whether it can be changed.
+- Accessibility and notification features remain optional.
+- Sensitive external actions require confirmation.
+- No fake success messages or placeholder controls are presented as working.
+- Users can stop listening and disable optional services.
+
+============================================================
+17. DEVELOPMENT PLAN AND REQUIRED DELIVERABLES
+============================================================
+
+Work in stages. Do not try to generate an enormous, untested code dump.
+
+Stage 1 — Feasibility and architecture:
+- Identify Android version constraints.
+- Produce architecture diagram and module plan.
+- List supported, restricted, and unavailable features.
+- Define backend API contracts and threat model.
+
+Stage 2 — Working foundation:
+- Create Android Studio project.
+- Build Compose navigation and premium UI.
+- Implement basic text chat and secure backend connection.
+- Add Gemini integration and error states.
+
+Stage 3 — Voice:
+- Implement push-to-talk, speech-to-text, and text-to-speech.
+- Add Hindi, English, and Hinglish handling.
+
+Stage 4 — Android actions:
+- Implement app launching and supported system controls.
+- Add permission-aware action registry and verification.
+
+Stage 5 — Optional integrations:
+- Add user-enabled Accessibility Service.
+- Add user-enabled Notification Listener.
+- Add safe messaging compose flows.
+
+Stage 6 — Background, routines, and history:
+- Implement compliant foreground/background behavior.
+- Add routines, preferences, history, and diagnostics.
+
+Stage 7 — Verification and release:
+- Run tests and fix build errors.
+- Provide Android Studio build instructions.
+- Provide backend deployment and secret configuration instructions.
+- Provide a permission setup guide.
+- Provide a feature compatibility matrix.
+- Provide known limitations and troubleshooting steps.
+
+At the end of each stage:
+- List files created or changed.
+- Explain what is genuinely functional.
+- Identify remaining work.
+- Provide build/test results when available.
+- Do not claim tests passed unless they were actually run.
+
+============================================================
+FINAL INSTRUCTION
+============================================================
+
+Prioritize a secure, genuinely working Android assistant over exaggerated
+claims of unlimited phone control.
+
+Make the experience feel intelligent and polished, while remaining honest
+about Android permissions, app restrictions, background execution, and
+third-party integration limits.
+
+Start with Stage 1: feasibility analysis, architecture, security design,
+and a realistic feature compatibility matrix. Then proceed stage by stage.
+
+PROJECT: JARVIS AI
+TAGLINE: YOUR PHONE. YOUR COMMAND. YOUR AI.

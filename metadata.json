@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS AI",
+  "description": "Personal voice-controlled Android assistant with secure HTTPS Gemini backend, system controls, app launcher, routines, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
